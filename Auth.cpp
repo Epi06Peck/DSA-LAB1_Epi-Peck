@@ -83,9 +83,18 @@ bool insertUser(User*& head, const string& username, const string& password) {
 }
 
 // Returns pointer to the node with matching username; otherwise nullptr.
+// Runtime: O(n)
 User* findUser(User* head, const string& username) {
     // TODO: implement
-    
+    User *temp = head;
+    while (temp != nullptr) {
+        // creates temp node to traverse above, condition below to 
+        // test if temp points to the same user that was entered. 
+        if(temp->username == username) {
+            return temp;
+        }
+        temp = temp->next; // traversing the list Big O(n) (list could be long)
+    }
     return nullptr;
 }
 
