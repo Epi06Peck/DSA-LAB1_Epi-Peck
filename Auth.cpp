@@ -116,10 +116,17 @@ bool authenticate(User* head, const string& username, const string& password) {
 
 // Deletes the FIRST node (head) and updates head. No-op if list is empty.
 // Return true if a node was deleted, false otherwise.
+// Runtime: O(1) - CONSTANT time. No traversal required. 
 bool removeFront(User*& head) {
     // TODO: implement
-    
-    return false;
+    if (head == nullptr) {
+        return false; // Returns false since nothing to delete
+    }
+    User *temp = head;
+    head = head->next; // makes head point to next node 
+    delete temp; // delete temp "head"
+
+    return true;
 }
 
 // Deletes the node with matching username (first match only).
