@@ -99,9 +99,18 @@ User* findUser(User* head, const string& username) {
 }
 
 // Returns true if (username, password) matches an existing node; false otherwise.
+// Runtime O(n) - traversing list to authenticate
 bool authenticate(User* head, const string& username, const string& password) {
     // TODO: implement
-   
+    User *temp = head;
+    // traversal
+    while (temp != nullptr) {
+        // condition to test if username and password match.
+        if(temp->username == username && temp->password == password) {
+            return true;
+        }
+        temp = temp->next;
+    }
     return false;
 }
 
