@@ -185,7 +185,15 @@ size_t size(User* head) {
 
 // Prints usernames in order, separated by " -> " then " -> NULL".
 // Example: alice -> bob -> charlie -> NULL
+// 0(n) - traverses list and prints users by Username. 
 void printUsers(User* head) {
     // TODO: implement
-    
+    User *current = head;
+    cout << "List: " ;
+
+    while (current != nullptr) {
+        cout << current->username << " -> ";
+        current = current->next;
+    }
+    cout << "NULL" << endl;
 }
