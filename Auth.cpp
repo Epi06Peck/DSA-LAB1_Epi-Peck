@@ -159,16 +159,22 @@ bool removeByUsername(User*& head, const string& username) {
 }
 
 // Deletes ALL nodes and sets head=nullptr. 
+// O(n) - traversing to delete list. 
 void clearList(User*& head) {
     // TODO: implement
-    
+    while(head != nullptr){ // will traverse each node until arrives at last node and break loop.
+        User *temp = head;
+        head = head->next;
+        delete temp;
+    }
+    head = nullptr; // then sets head as nullptr;
 }
 
 // Returns number of nodes.
+// O(n)-traverses and counts for eachs traversal. 
 size_t size(User* head) {
     // TODO: implement
     
-    return 0;
 }
 
 // Prints usernames in order, separated by " -> " then " -> NULL".
