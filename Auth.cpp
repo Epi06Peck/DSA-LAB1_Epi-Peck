@@ -46,8 +46,54 @@ size_t size(User* head);
 void printUsers(User* head);
 
 int main() {
-  
     // Write code here to test your implementation
+    User* head = nullptr;
+
+    cout << "=== Inserting Users ===" << endl;
+    insertUser(head, "Yessenia", "A1iC3#2023!");
+    insertUser(head, "Lewis", "B0bSecure!456");
+    insertUser(head, "charlie", "Ch@rlie_987");
+    insertUser(head, "dave", "D@v3$trongPWD");
+
+    // Attempt duplicate insertion
+    if (!insertUser(head, "Lewis", "B0bSecure!456")) { // inserted duplicate user, should fail. 
+        cout << "Duplicate user 'lewis' not inserted." << endl;
+    }
+
+    cout << "\n=== Current List ===" << endl;
+    printUsers(head);
+
+    cout << "\nSize of list: " << size(head) << endl;
+
+    cout << "\n=== Authentication Tests ===" << endl;
+    cout << "Authenticating Lewis/B0bSecure!456: " 
+         << (authenticate(head, "Lewis", "B0bSecure!456") ? "Success" : "Fail") << endl;
+
+    cout << "Authenticating Lewis/wrongPassword: " 
+         << (authenticate(head, "Lewis", "wrongPassword") ? "Success" : "Fail") << endl;
+
+    cout << "\n=== Find User ===" << endl;
+    User* found = findUser(head, "charlie");
+    if (found) {
+        cout << "Found user: " << found->username << endl;
+    } else {
+        cout << "User not found." << endl;
+    }
+
+    cout << "\n=== Remove Front ===" << endl;
+    removeFront(head);
+    printUsers(head);
+    cout << "Size after removeFront: " << size(head) << endl;
+
+    cout << "\n=== Remove by Username: 'charlie' ===" << endl;
+    removeByUsername(head, "charlie");
+    printUsers(head);
+    cout << "Size after removeByUsername: " << size(head) << endl;
+
+    cout << "\n=== Clear List ===" << endl;
+    clearList(head);
+    printUsers(head);
+    cout << "Size after clearList: " << size(head) << endl;
     
     return 0;
 }
