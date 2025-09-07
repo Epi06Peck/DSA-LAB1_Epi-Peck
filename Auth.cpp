@@ -174,7 +174,13 @@ void clearList(User*& head) {
 // O(n)-traverses and counts for eachs traversal. 
 size_t size(User* head) {
     // TODO: implement
-    
+    size_t count = 0; // size_t is an unasigned int. its a data type. 
+    User *current = head;
+    while(current != nullptr) { // traverse while current does not equal nullptr
+        count ++;
+        current = current->next;
+    }
+    return count;
 }
 
 // Prints usernames in order, separated by " -> " then " -> NULL".
