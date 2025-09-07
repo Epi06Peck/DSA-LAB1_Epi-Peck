@@ -131,10 +131,31 @@ bool removeFront(User*& head) {
 
 // Deletes the node with matching username (first match only).
 // Return true if a node was found & deleted; false if not found.
+// runtime O(n) traversing list. 
 bool removeByUsername(User*& head, const string& username) {
     // TODO: implement
+    if(head == nullptr) { // see if list not empty.
+        return false;
+    }
+    if (head->username == username){ // if head pointer does point to the user being looked for.
+        User *temp = head;
+        head = head->next;
+        delete temp;
+        return true;
+    }
+    User *current = head;
+    // traversing list and searching by username // since list would not be empty
+    while (current->next != nullptr && current->next->username != username) {
+            current = current->next;
+    }
+    if (current->next == nullptr) { //traversed entire list and did not find user to delete. so return false.
+        return false; 
+    }
+    User *temp = current->next;
+    current->next = current->next->next;
+    delete temp; 
+    return true;
     
-    return false;
 }
 
 // Deletes ALL nodes and sets head=nullptr. 
